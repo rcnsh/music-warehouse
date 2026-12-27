@@ -956,7 +956,7 @@ paths:
       summary: Spotify's recently-played, newest first
       description: |
         Includes plays not yet stored. Passed through unmodified, except that
-        one page of 50 is shared and each request gets its first `limit` plays,
+        one page of 50 is shared for ten minutes and each request gets its first `limit` plays,
         with `limit`, `href`, `next` and `cursors.before` to match.
       parameters:
         - name: limit

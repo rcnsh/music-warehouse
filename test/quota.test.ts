@@ -291,27 +291,27 @@ describe('the shared now-playing answer', () => {
 });
 
 describe('the shared recently-played answer', () => {
-  it('keeps one page for a minute, and serves it stale while paused', async () => {
+  it('keeps one page for ten minutes, and serves it stale while paused', async () => {
     freezeClock(START);
     await seedAuthorized();
     const items = [{ played_at: '2026-10-16T11:59:00.000Z', track: { name: 'Kids' } }];
     const calls = stubFetch(() => jsonResponse({ items }));
 
     expect((await SELF.fetch(`${BASE}/api/recently-played`, { headers: READ })).headers.get('X-Cache')).toBe('miss');
-    vi.setSystemTime(START + 59_000);
+    vi.setSystemTime(START + 599_000);
     await forgetEdge();
     expect((await SELF.fetch(`${BASE}/api/recently-played?limit=5`, { headers: READ })).headers.get('X-Cache')).toBe('hit');
     expect(calls).toHaveLength(1);
 
-    vi.setSystemTime(START + 61_000);
+    vi.setSystemTime(START + 601_000);
     await forgetEdge();
-    await recordPause(env.DB, 'rate_limited', 60, START + 61_000);
+    await recordPause(env.DB, 'rate_limited', 60, START + 601_000);
     const stale = await SELF.fetch(`${BASE}/api/recently-played`, { headers: READ });
     expect(stale.headers.get('X-Cache')).toBe('stale');
     expect(await stale.json()).toEqual({ items });
     expect(calls).toHaveLength(1);
 
-    vi.setSystemTime(START + 122_000);
+    vi.setSystemTime(START + 662_000);
     await forgetEdge();
     expect((await SELF.fetch(`${BASE}/api/recently-played`, { headers: READ })).headers.get('X-Cache')).toBe('miss');
     expect(calls).toHaveLength(2);

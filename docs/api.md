@@ -540,7 +540,7 @@ grant has lapsed.
 | Route | |
 |---|---|
 | `GET /api/now-playing` | `{ item }`, Spotify's currently-playing; `item` is `null` when idle. |
-| `GET /api/recently-played?limit=` | Spotify's recently-played, newest first. `limit` 1 to 50, default 1. Includes plays not yet ingested. |
+| `GET /api/recently-played?limit=` | Spotify's recently-played, newest first. `limit` 1 to 50, default 1. Includes plays not yet ingested, but can be up to ten minutes old. |
 | `GET /api/top?range=&limit=&type=` | `{ tracks, artists }` from Spotify's top lists. `range` is `short_term`, `medium_term` or `long_term` (default); `limit` 1 to 50, default 12; `type=tracks` or `type=artists` fetches only one (the other is `null`). |
 
 A bad `limit`, `range` or `type` is a `400`, as on the other routes, checked
@@ -552,7 +552,7 @@ developer account, so these spend it carefully:
 - **One answer for everyone.** `/api/now-playing` keeps Spotify's answer in D1
   for a minute when nothing is playing, and while a track plays until about
   2 s after it should end, at least 10 s and at most 30 s.
-  `/api/recently-played` keeps one page of 50 for a minute and gives each
+  `/api/recently-played` keeps one page of 50 for ten minutes and gives each
   request its first `limit` (with `limit`, `href`, `next` and `cursors.before`
   to match). `/api/top` does the same per list and range, for an hour, as
   Spotify recomputes top lists about daily. Each colo keeps a copy for up to

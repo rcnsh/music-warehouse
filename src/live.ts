@@ -66,8 +66,12 @@ function sharedNowPlaying(spotify: SpotifyClient) {
 /** How long Spotify takes to report a track started through the API. */
 export const PLAY_SETTLE_MS = 2_000;
 
-/** How long one recently-played answer is shared. */
-export const RECENTLY_PLAYED_FRESH_MS = 60_000;
+/**
+ * How long one recently-played answer is shared. The website asks for it on
+ * every poll while nothing plays, so at a minute one page left open spent a
+ * call a minute on an answer that had not changed.
+ */
+export const RECENTLY_PLAYED_FRESH_MS = 600_000;
 /** Spotify's ceiling for one page, which is what is fetched and kept. */
 const RECENTLY_PLAYED_MAX = 50;
 
@@ -114,7 +118,7 @@ export function slicePlayHistory(payload: unknown, limit: number): unknown {
 /**
  * `GET /api/recently-played?limit=` → Spotify's recently-played payload, newest first.
  *
- * One page of 50 is fetched and shared for a minute, and each request is
+ * One page of 50 is fetched and shared for ten minutes, and each request is
  * given the first `limit` of it. The website asks for 1, the MCP server and
  * Wrapped for more, so one kept page serves them all where a page per limit
  * would cost a call per limit asked for.
