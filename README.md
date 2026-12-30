@@ -158,7 +158,8 @@ curl -X POST -H "Authorization: Bearer $ADMIN_TOKEN" "$WORKER_URL/admin/poll"
 When it lapses, polling stops, `/health` reports `needs_reauth` with an
 `action_required` line, and the [alert](docs/operations.md#alerting) fires. `/health` also warns
 from 14 days before. Run the same `npm run authorize` again; the six months
-restart. Adding a scope to `SCOPE` in `src/spotify.ts` also needs a
+restart. Spotify can also revoke a grant before the six months are up; the fix
+is the same. Adding a scope to `SCOPE` in `src/spotify.ts` also needs a
 re-authorization.
 
 ## Device tokens

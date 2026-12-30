@@ -13,6 +13,9 @@ unzip my_spotify_data.zip -d export
 npm run import -- --dir "export/Spotify Extended Streaming History" --url "$WORKER_URL"
 ```
 
+Delete `.import-state.json` before importing a new export, or the run resumes
+past most of its files.
+
 | Flag | Default | |
 |---|---|---|
 | `--dir` | `./export-data` | Directory holding `Streaming_History_Audio_*.json`. |

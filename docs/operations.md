@@ -181,3 +181,6 @@ on the next poll; older ones can be re-imported from a Spotify export
 ([Importing your history](import.md)). Restoring into the
 existing database instead would fail on tables that already exist; drop them
 first, or use Time Travel if the moment you want is inside its window.
+
+To check an export locally, load it with `node:sqlite`; the `sqlite3` that
+ships with macOS lacks FTS5.
